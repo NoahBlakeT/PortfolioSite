@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import PrototypeSection from '../../components/FigmaEmbed/FigmaEmbed';
 import ProjectSelector from '../../components/ProjectSelector/ProjectSelector';
@@ -37,6 +38,12 @@ const WorkPage = ({ onOpenLightbox }) => {
   const location = useLocation();
   const hash = location.hash.slice(1);
   const activeProject = PROJECT_IDS.includes(hash) ? hash : PROJECT_IDS[0];
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.client = activeProject;
+    return () => { delete root.dataset.client; };
+  }, [activeProject]);
 
   const kromMedia = [
     {
