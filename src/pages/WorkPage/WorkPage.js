@@ -225,7 +225,7 @@ const WorkPage = ({ onOpenLightbox }) => {
           onSelect={handleSelect}
         />
         {activeSpotlight.inProgress ? (
-          <section className="section glass-section" data-client={activeProject}>
+          <section className="section glass-section case-study-pending" data-client={activeProject}>
             <div className="container">
               <p className="eyebrow">Case study in progress</p>
               <h2>{activeSpotlight.label}</h2>

@@ -351,6 +351,17 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+article.project-card,
+.hero-client-pending .hero-client-bubble,
+.project-selector-btn:disabled {
+  border: 1px dashed #a898a0;
+}
+
+.case-study-pending.glass-section {
+  border-block: 1px dashed #a898a0;
+}
+
 .project-status {
   display: inline-block;
   padding: 3px 9px;
