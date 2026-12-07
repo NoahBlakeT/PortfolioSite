@@ -19,7 +19,7 @@ const FeaturedWork = () => (
             <Card
               key={project.id}
               id={`featured-${project.id}`}
-              className={`project-card project-card--${project.id}`}
+              className={`project-card project-card--${project.id}${project.inProgress ? ' project-card--pending' : ''}`}
               data-client={project.id}
               data-scroll-reveal=""
               {...linkProps}
@@ -52,11 +52,12 @@ const FeaturedWork = () => (
                     <span className="meta-label">Role</span>
                     <span className="meta-value">{project.role}</span>
                   </div>
-                  {project.inProgress
-                    ? <span className="project-status">Work in progress</span>
-                    : <span className="text-link">View case study <span aria-hidden="true">&rarr;</span></span>}
+                  {!project.inProgress && (
+                    <span className="text-link">View case study <span aria-hidden="true">&rarr;</span></span>
+                  )}
                 </div>
               </div>
+              {project.inProgress && <span className="project-card-status">Work in progress</span>}
             </Card>
           );
         })}
