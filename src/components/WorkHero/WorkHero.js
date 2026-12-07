@@ -1,24 +1,21 @@
-import { Link } from 'react-router-dom';
 import './WorkHero.css';
 
 const WorkHero = () => (
-  <section className="section work-hero section-cream reveal" style={{ '--delay': '0ms' }}>
+  <section className="section work-hero">
     <div className="container work-hero-grid">
       <div>
-        <p className="eyebrow">Selected work</p>
-        <h1>Case studies with context, craft, and clarity.</h1>
+        <h1>Selected work</h1>
         <p className="lead">
-          Two in-depth projects showing how I approach accessibility,
-          product discovery, and front-end build quality.
+          My UX internship at Philips and three client projects in
+          accessibility, learning, and building maintenance.
         </p>
       </div>
       <div className="work-hero-card">
-        <p className="eyebrow">What I deliver</p>
+        <p className="eyebrow">What I contribute</p>
         <ul className="work-hero-list">
-          <li>Accessibility-first UX and UI</li>
-          <li>Front-end builds with React</li>
-          <li>Research synthesis and testing</li>
-          <li>Clear documentation and handoff</li>
+          <li>Research to decide what to solve</li>
+          <li>Accessible interaction design and hands-on development</li>
+          <li>User testing and a clear rationale for decisions</li>
         </ul>
       </div>
     </div>

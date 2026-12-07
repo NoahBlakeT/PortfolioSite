@@ -1,384 +1,135 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import Lightbox from './components/Lightbox/Lightbox';
-import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 import SkipLink from './components/SkipLink/SkipLink';
 import HomePage from './pages/HomePage/HomePage';
 import WorkPage from './pages/WorkPage/WorkPage';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const App = () => {
-  const headerRef = useRef(null);
-  const lastFocusedElementRef = useRef(null);
-  const lightboxBackdropRef = useRef(null);
-  const lightboxContentRef = useRef(null);
-  const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState(null);
-  const [lightboxClosing, setLightboxClosing] = useState(false);
-  const location = useLocation();
+  const previousEntry = useRef(null);
+  const positions = useRef(new Map());
+  const { pathname, hash, state, key } = useLocation();
+  const navigationType = useNavigationType();
+  const startAtTop = state?.startAtTop === true;
 
-  const toggleMenu = () => {
-    setMenuOpen((prev) => !prev);
-  };
-
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
-  const openLightbox = (item) => {
-    lastFocusedElementRef.current = document.activeElement;
-    setLightboxClosing(false);
-    setLightbox(item);
-  };
-
-  const closeLightbox = useCallback(() => {
-    if (!lightbox || lightboxClosing) {
-      return;
+  useLayoutEffect(() => {
+    const original = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    const storageKey = 'portfolio-scroll-positions';
+    const navigation = performance.getEntriesByType('navigation')[0];
+    try {
+      if (navigation?.type === 'reload' || navigation?.type === 'back_forward') {
+        positions.current = new Map(JSON.parse(sessionStorage.getItem(storageKey)));
+      }
+    } catch {
+      // In-memory restoration still works when browser storage is unavailable.
     }
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const backdrop = lightboxBackdropRef.current;
-    const content = lightboxContentRef.current;
-
-    const finishClose = () => {
-      setLightbox(null);
-      setLightboxClosing(false);
-      if (
-        lastFocusedElementRef.current &&
-        typeof lastFocusedElementRef.current.focus === 'function'
-      ) {
-        lastFocusedElementRef.current.focus();
+    const saveBeforeLeaving = () => {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify(Array.from(positions.current)));
+      } catch {
+        // Storage can be disabled or full.
       }
     };
-
-    if (prefersReducedMotion || !backdrop || !content) {
-      finishClose();
-      return;
-    }
-
-    setLightboxClosing(true);
-    gsap.killTweensOf([backdrop, content]);
-    gsap
-      .timeline({ onComplete: finishClose })
-      .to(
-        content,
-        {
-          autoAlpha: 0,
-          y: 12,
-          scale: 0.98,
-          duration: 0.25,
-          ease: 'power2.out'
-        },
-        0
-      )
-      .to(
-        backdrop,
-        {
-          autoAlpha: 0,
-          duration: 0.2,
-          ease: 'power2.out'
-        },
-        0
-      );
-  }, [lightbox, lightboxClosing]);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 900) {
-        setMenuOpen(false);
-      }
+    window.addEventListener('pagehide', saveBeforeLeaving);
+    return () => {
+      window.removeEventListener('pagehide', saveBeforeLeaving);
+      window.history.scrollRestoration = original;
     };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const root = document.documentElement;
-
-    let rafId = null;
-
-    const updateScrollState = () => {
-      rafId = null;
-      const scrollTop = window.scrollY || window.pageYOffset;
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? scrollTop / maxScroll : 0;
-
-      root.style.setProperty('--scroll-progress', progress.toString());
-
-      if (prefersReducedMotion) {
-        root.style.setProperty('--bg-shift', '0px');
-        root.style.setProperty('--hero-shift', '0px');
-        root.style.setProperty('--hero-shift-soft', '0px');
-      } else {
-        const bgShift = Math.min(scrollTop * 0.08, 120);
-        const heroShift = Math.min(scrollTop * 0.06, 80);
-        root.style.setProperty('--bg-shift', `${-bgShift}px`);
-        root.style.setProperty('--hero-shift', `${-heroShift}px`);
-        root.style.setProperty('--hero-shift-soft', `${-heroShift * 0.6}px`);
-      }
-
-      if (headerRef.current) {
-        headerRef.current.classList.toggle('is-scrolled', scrollTop > 8);
-      }
-    };
-
-    const onScroll = () => {
-      if (rafId !== null) {
-        return;
-      }
-      rafId = window.requestAnimationFrame(updateScrollState);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    updateScrollState();
-
-    return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion) {
-      gsap.set('.reveal', { autoAlpha: 1, y: 0 });
-      return;
-    }
-
-    const parseDelay = (element) => {
-      const raw = window
-        .getComputedStyle(element)
-        .getPropertyValue('--delay')
-        .trim();
-
-      if (!raw) {
-        return 0;
-      }
-
-      if (raw.endsWith('ms')) {
-        return Number.parseFloat(raw) / 1000;
-      }
-
-      if (raw.endsWith('s')) {
-        return Number.parseFloat(raw);
-      }
-
-      const numeric = Number.parseFloat(raw);
-      return Number.isNaN(numeric) ? 0 : numeric;
-    };
-
-    const ctx = gsap.context(() => {
-      const revealItems = gsap.utils.toArray('.reveal');
-
-      revealItems.forEach((element) => {
-        const delay = parseDelay(element);
-        gsap.fromTo(
-          element,
-          { autoAlpha: 0, y: 24 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.85,
-            ease: 'power3.out',
-            delay,
-            scrollTrigger: {
-              trigger: element,
-              start: 'top 85%',
-              toggleActions: 'play none none none'
-            }
-          }
-        );
-      });
-    });
-
-    ScrollTrigger.refresh();
-
-    return () => ctx.revert();
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (location.pathname !== '/') {
-      return undefined;
-    }
-
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const homeRoot = document.querySelector('.home-page');
-
-    if (!homeRoot) {
-      return undefined;
-    }
-
-    const ctx = gsap.context(() => {
-      const q = gsap.utils.selector(homeRoot);
-      const copy = q('.hero-copy');
-      const card = q('.hero-card');
-      const targets = [...copy, ...card];
-
-      if (targets.length === 0) {
-        return;
-      }
-
-      if (prefersReducedMotion) {
-        gsap.set(targets, { autoAlpha: 1, clearProps: 'transform' });
-        return;
-      }
-
-      gsap.set(targets, { autoAlpha: 0 });
-      gsap.set(copy, { y: 24 });
-      gsap.set(card, { y: 32 });
-
-      gsap
-        .timeline()
-        .to(copy, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.7,
-          ease: 'power3.out'
-        })
-        .to(
-          card,
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out'
-          },
-          '-=0.35'
-        )
-        .set(targets, { clearProps: 'transform' });
-    }, homeRoot);
-
-    return () => ctx.revert();
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    window.requestAnimationFrame(() => {
-      if (location.hash) {
-        const target = document.querySelector(location.hash);
-        if (target) {
-          target.scrollIntoView({
-            behavior: prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'start'
-          });
-          return;
-        }
-      }
-
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth'
-      });
-    });
-
-    setMenuOpen(false);
+  useLayoutEffect(() => {
+    document.title = pathname === '/work' ? 'Work | Noah Blake' : 'Noah Blake | Interaction Design';
     setLightbox(null);
-    setLightboxClosing(false);
-  }, [location.pathname, location.hash]);
+    const section = hash && document.getElementById(hash.slice(1));
+    const main = document.getElementById('main');
+    const saved = navigationType === 'POP' && positions.current.get(key);
+    const switchingProject = pathname === '/work' && hash && previousEntry.current?.pathname === pathname;
 
-  useEffect(() => {
-    if (!lightbox) {
-      document.body.classList.remove('lightbox-open');
-      return;
+    const entryChanged = previousEntry.current?.key !== key;
+
+    if (entryChanged && saved) {
+      const target = document.getElementById(saved.focusId) || section || main;
+      target?.focus({ preventScroll: true });
+      window.scrollTo(0, saved.y);
+    } else if (entryChanged && !switchingProject) {
+      const target = (startAtTop ? null : section) || main;
+      if (previousEntry.current !== null) target?.focus({ preventScroll: true });
+      if (target === main) window.scrollTo(0, 0);
+      else target?.scrollIntoView();
     }
+    previousEntry.current = { pathname, key };
 
-    document.body.classList.add('lightbox-open');
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        closeLightbox();
-      }
+    // Record the outgoing entry while its content still has its original height.
+    const position = { y: window.scrollY, focusId: saved?.focusId || '' };
+    positions.current.set(key, position);
+    const recordScroll = () => { position.y = window.scrollY; };
+    const recordClick = (event) => {
+      recordScroll();
+      position.focusId = event.target.closest('a, button')?.id || '';
     };
-
-    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('scroll', recordScroll, { passive: true });
+    document.addEventListener('click', recordClick, true);
     return () => {
-      document.body.classList.remove('lightbox-open');
-      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('scroll', recordScroll);
+      document.removeEventListener('click', recordClick, true);
     };
-  }, [lightbox, closeLightbox]);
+  }, [pathname, hash, key, navigationType, startAtTop]);
 
   useEffect(() => {
-    if (!lightbox) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const backdrop = lightboxBackdropRef.current;
-    const content = lightboxContentRef.current;
+    // Leave content already in view still, including after following a direct link.
+    const targets = Array.from(document.querySelectorAll('main [data-scroll-reveal]:not(.has-entered)'))
+      .filter((target) => target.getBoundingClientRect().top >= window.innerHeight);
+    if (!targets.length) return;
 
-    if (!backdrop || !content) {
-      return;
-    }
+    const observer = new IntersectionObserver((entries) => {
+      for (const { isIntersecting, target, boundingClientRect } of entries) {
+        if (!isIntersecting) continue;
 
-    gsap.killTweensOf([backdrop, content]);
-
-    if (prefersReducedMotion) {
-      gsap.set(backdrop, { autoAlpha: 1 });
-      gsap.set(content, { autoAlpha: 1, y: 0, scale: 1 });
-      return;
-    }
-
-    gsap.set(backdrop, { autoAlpha: 0 });
-    gsap.set(content, { autoAlpha: 0, y: 20, scale: 0.98 });
-    gsap.to(backdrop, { autoAlpha: 1, duration: 0.25, ease: 'power2.out' });
-    gsap.to(content, {
-      autoAlpha: 1,
-      y: 0,
-      scale: 1,
-      duration: 0.35,
-      ease: 'power3.out'
+        target.classList.add('has-entered');
+        if (boundingClientRect.top >= window.innerHeight * 0.65) {
+          target.classList.add('enter-from-below');
+        }
+        observer.unobserve(target);
+      }
     });
-  }, [lightbox]);
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [pathname, hash]);
 
   return (
     <>
+      <div className="site-atmosphere" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <SkipLink />
-      <ScrollProgress />
-      <Header
-        ref={headerRef}
-        menuOpen={menuOpen}
-        onToggleMenu={toggleMenu}
-        onCloseMenu={closeMenu}
-      />
-
+      <Header />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/work" element={<WorkPage onOpenLightbox={openLightbox} />} />
+        <Route path="/work" element={
+          <WorkPage onOpenLightbox={(item, trigger) => setLightbox({ item, trigger })} />
+        } />
+        <Route path="*" element={
+          <main className="section" id="main" tabIndex={-1}>
+            <div className="container">
+              <h1>Page not found</h1>
+              <Link className="btn primary" to="/">Back to home</Link>
+            </div>
+          </main>
+        } />
       </Routes>
-
-      <Lightbox
-        lightbox={lightbox}
-        onClose={closeLightbox}
-        backdropRef={lightboxBackdropRef}
-        contentRef={lightboxContentRef}
-      />
-
       <Footer />
+      {lightbox && <Lightbox {...lightbox} onClose={() => setLightbox(null)} />}
     </>
   );
 };

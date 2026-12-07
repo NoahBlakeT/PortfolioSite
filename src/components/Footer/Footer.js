@@ -6,19 +6,19 @@ const Footer = () => (
     <div className="container footer-inner">
       <div>
         <Logo />
-        <p>UX designer focused on accessibility and thoughtful front-end craft.</p>
+        <p>Interaction design, accessibility, and prototyping.</p>
       </div>
       <div className="footer-links">
-        <a href="https://www.linkedin.com/in/noah-b-r/" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/noahblaket" aria-label="LinkedIn">
           LinkedIn
         </a>
-        <a href="https://github.com/NoahBR99?tab=repositories" aria-label="GitHub">
+        <a href="https://github.com/NoahBlakeT" aria-label="GitHub">
           GitHub
         </a>
       </div>
       <div className="footer-meta">
         <span>Eindhoven, Netherlands</span>
-        <span>Open to junior UX roles</span>
+        <span>Seeking an interaction design graduation internship</span>
       </div>
     </div>
   </footer>

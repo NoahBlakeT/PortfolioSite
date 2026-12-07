@@ -1,24 +1,47 @@
 import './FigmaEmbed.css';
 
-const FigmaEmbed = ({
+const PrototypeSection = ({
   title,
   description,
   embedUrl,
-  themeClassName = '',
-  aspectRatio
+  aspectRatio,
+  video,
+  poster
 }) => (
-  <section className={`section figma-embed section-cream ${themeClassName}`.trim()}>
+  <section className="section figma-embed">
     <div className="container">
       <div className="figma-embed-head">
         <div>
           <p className="eyebrow">Prototype</p>
           <h2>{title}</h2>
-          {description && <p className="lead">{description}</p>}
+          {description && <p className="lead" id="prototype-description">{description}</p>}
         </div>
-        <span className="figma-embed-pill">Figma</span>
+        {embedUrl && (
+          <a
+            className="btn ghost"
+            href={new URL(embedUrl).searchParams.get('url') || embedUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open in Figma <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
       <div className="figma-embed-card">
-        {embedUrl ? (
+        {video ? (
+          <video
+            className="prototype-video"
+            src={video}
+            poster={poster}
+            preload="none"
+            playsInline
+            controls
+            aria-label={title}
+            aria-describedby={description ? 'prototype-description' : undefined}
+          >
+            <a href={video}>Open the gameplay video</a>
+          </video>
+        ) : (
           <div
             className="figma-embed-frame"
             style={{ '--figma-aspect': aspectRatio || '16 / 9' }}
@@ -30,15 +53,10 @@ const FigmaEmbed = ({
               loading="lazy"
             ></iframe>
           </div>
-        ) : (
-          <div className="figma-embed-empty">
-            <p>Paste your Figma embed URL here to show the prototype.</p>
-            <code>https://www.figma.com/embed?embed_host=share&url=...</code>
-          </div>
         )}
       </div>
     </div>
   </section>
 );
 
-export default FigmaEmbed;
+export default PrototypeSection;

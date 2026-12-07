@@ -1,22 +1,33 @@
 .process-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: clamp(16px, 2.5vw, 32px);
 }
 
 .process-card {
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--line);
+  padding: clamp(18px, 2.5vw, 26px);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-md);
-  padding: 22px;
-  box-shadow: 0 10px 24px rgba(15, 17, 26, 0.08);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.process-card p {
+  margin-bottom: 0;
+  color: var(--muted);
 }
 
 .step {
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: 52% 48% 58% 42% / 44% 56% 44% 56%;
+  background: var(--rose);
   color: var(--accent);
-  letter-spacing: 0.14em;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
 @media (max-width: 900px) {
@@ -25,8 +36,8 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   .process-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

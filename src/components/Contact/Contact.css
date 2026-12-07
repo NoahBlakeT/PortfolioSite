@@ -1,49 +1,39 @@
-.contact .container {
-  padding: 0 32px;
-}
-
 .contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 56px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(45, 91, 255, 0.12), rgba(0, 179, 164, 0.1));
-  border: 1px solid rgba(45, 91, 255, 0.2);
-  max-width: 980px;
-  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: clamp(20px, 5vw, 56px);
+  padding: clamp(26px, 6vw, 70px);
+  border: 1px solid var(--glass-edge);
+  border-radius: clamp(30px, 5vw, 60px);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+
+.contact-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -65% 47% -47% -17%;
+  border-radius: 47% 53% 40% 60% / 59% 47% 53% 41%;
+  background: linear-gradient(160deg, #ffdee8, #efb6d2 76%);
+  transform: scaleX(-1) rotate(-18deg);
+}
+
+.contact-card h2 {
+  max-width: 21ch;
+}
+
+.contact-card .lead {
+  margin-bottom: 0;
 }
 
 .contact-actions {
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
-}
-
-@media (max-width: 700px) {
-  .contact-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@media (max-width: 600px) {
-  .contact .container {
-    padding: 0 20px;
-  }
-
-  .contact-card {
-    padding: 40px;
-  }
-}
-
-@media (min-width: 901px) {
-  .contact .container {
-    padding: 0 48px;
-  }
-
-  .contact-card {
-    padding: 72px;
-  }
+  gap: 12px;
 }

@@ -1,184 +1,99 @@
-import { Link } from 'react-router-dom';
 import './WorkDetail.css';
+
+const WorkMedia = ({ item, onOpen }) => {
+  if (item.images) {
+    return (
+      <div className="work-media-pair">
+        {item.images.map((image) => <WorkMedia item={image} onOpen={onOpen} key={image.id} />)}
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={`work-media${item.wide ? ' wide' : ''}${item.cover ? ' cover' : ''}`}
+      onClick={(event) => onOpen(item, event.currentTarget)}
+      data-scroll-reveal=""
+      aria-haspopup="dialog"
+      aria-label={`Expand ${item.title}`}
+      aria-describedby={item.summary ? `${item.id}-caption` : undefined}
+    >
+      <span className="work-media-image" aria-hidden="true">
+        <img src={item.previewSrc || item.src} alt="" loading="lazy" decoding="async" />
+        <span className="work-media-action" />
+      </span>
+      <span className="work-media-caption">
+        <span className="work-media-title">{item.title}</span>
+        {item.summary && <span className="work-media-subtle" id={`${item.id}-caption`}>{item.summary}</span>}
+      </span>
+    </button>
+  );
+};
 
 const WorkDetail = ({
   id,
   eyebrow,
   title,
-  logoText,
   logoSrc,
-  profile,
-  lead,
-  note,
+  introduction,
   metaItems,
-  summaryItems = [],
-  roleItems = [],
-  impactItems = [],
-  mediaItems,
-  challenge,
-  approachItems,
+  story,
   outcome,
-  delay = '0ms',
-  sectionClassName = '',
-  enableReveal = true,
+  mediaItems = [],
   onOpenLightbox
 }) => {
-  const hasLogo = logoText || logoSrc;
-
-  const renderMediaItem = (item) => {
-    const hasGallery = Array.isArray(item.images) && item.images.length > 0;
-    const thumbClasses = [
-      'work-media-thumb',
-      item.frame ? `frame-${item.frame}` : '',
-      item.thumbClass || ''
-    ]
-      .filter(Boolean)
-      .join(' ');
-
-    return (
-    <button
-      key={item.id}
-      type="button"
-      className={`work-media ${item.wide ? 'wide' : ''} ${
-        item.tone ? `tone-${item.tone}` : ''
-      }`}
-      onClick={() => onOpenLightbox?.(item)}
-      aria-label={`View ${item.title}`}
-    >
-      <span className={thumbClasses} aria-hidden="true">
-        {hasGallery ? (
-          <span
-            className={`work-media-frame gallery ${item.galleryClass || ''}`.trim()}
-          >
-            {item.images.map((image) => (
-              <span className="work-media-shot" key={image.src || image.alt}>
-                <img
-                  src={image.src}
-                  alt={image.alt || item.title}
-                  className={image.className}
-                />
-              </span>
-            ))}
-          </span>
-        ) : item.src ? (
-          <span className="work-media-frame">
-            <img src={item.src} alt={item.alt || item.title} />
-          </span>
-        ) : (
-          <span className="work-media-placeholder">{item.title}</span>
-        )}
-      </span>
-      <span className="work-media-title">{item.title}</span>
-      {item.summary && <span className="work-media-subtle">{item.summary}</span>}
-      <span className="work-media-hint" aria-hidden="true">
-        Click to expand
-      </span>
-    </button>
-    );
-  };
-
-  const sectionClasses = [
-    'section',
-    'work-detail',
-    sectionClassName,
-    enableReveal ? 'reveal' : ''
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
     <section
-      className={sectionClasses}
-      id={id}
-      style={{ '--delay': delay }}
+      className="work-detail"
+      data-client={id}
+      aria-labelledby={`${id}-title`}
     >
-      <div className="container">
-        <div className="work-media-grid">{mediaItems.map(renderMediaItem)}</div>
-        <div className="work-detail-body">
-          <div className="work-detail-header">
-            <div>
-              <p className="eyebrow">{eyebrow}</p>
-              <div className="work-detail-title">
-                {hasLogo && (
-                  <span className="work-logo" aria-hidden="true">
-                    {logoSrc ? <img src={logoSrc} alt="" /> : <span>{logoText}</span>}
-                  </span>
-                )}
-                <h2>{title}</h2>
-              </div>
-              {profile && <p className="work-profile">{profile}</p>}
-              <p className="lead">{lead}</p>
-              {note && <p className="work-note">{note}</p>}
+      <div className="section glass-section work-detail-intro">
+        <div className="container work-detail-header">
+          <div>
+            <p className="eyebrow">{eyebrow}</p>
+            <div className="work-detail-title">
+              {logoSrc && <img className="work-logo" src={logoSrc} alt="" width="50" height="50" />}
+              <h2 id={`${id}-title`}>{title}</h2>
             </div>
-            <div className="work-meta">
-              {metaItems.map((item) => (
-                <div key={item.label}>
-                  <span className="meta-label">{item.label}</span>
-                  <span className="meta-value">{item.value}</span>
-                </div>
-              ))}
-            </div>
+            <p className="lead">{introduction}</p>
           </div>
-          {(summaryItems.length > 0 || roleItems.length > 0 || impactItems.length > 0) && (
-            <div className="work-detail-highlights">
-              {summaryItems.length > 0 && (
-                <div className="work-highlight-card">
-                  <h3>Quick summary</h3>
-                  <ul className="work-highlight-list">
-                    {summaryItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {roleItems.length > 0 && (
-                <div className="work-highlight-card">
-                  <h3>My role</h3>
-                  <ul className="work-highlight-list">
-                    {roleItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {impactItems.length > 0 && (
-                <div className="work-highlight-card">
-                  <h3>Impact</h3>
-                  <ul className="work-highlight-list">
-                    {impactItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          )}
-          <details className="work-detail-collapsible">
-            <summary>Process details</summary>
-            <div className="work-detail-content">
-              <div className="work-detail-grid">
-                <div className="work-detail-card">
-                  <h3>Challenge</h3>
-                  <p>{challenge}</p>
-                </div>
-                <div className="work-detail-card">
-                  <h3>Approach</h3>
-                  <ul>
-                    {approachItems.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="work-detail-card">
-                  <h3>Outcome</h3>
-                  <p>{outcome}</p>
-                </div>
+          <dl className="work-meta">
+            {metaItems.map((item) => (
+              <div key={item.label}>
+                <dt className="meta-label">{item.label}</dt>
+                <dd className="meta-value">{item.value}</dd>
               </div>
-            </div>
-          </details>
-          <div className="work-detail-cta">
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="container section work-detail-body">
+        <div className="work-story">
+          <div className="work-story-sections">
+            {story.map(({ heading, body }) => (
+              <div key={heading}>
+                <h3>{heading}</h3>
+                <p>{body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="work-outcome">
+            <p className="eyebrow">Outcome</p>
+            <h3>{outcome.heading}</h3>
+            <p>{outcome.body}</p>
           </div>
         </div>
+
+        {mediaItems.length > 0 && (
+          <div className="work-gallery">
+            <h3>Project images</h3>
+            <div className="work-media-grid">
+              {mediaItems.map((item) => <WorkMedia item={item} onOpen={onOpenLightbox} key={item.id} />)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

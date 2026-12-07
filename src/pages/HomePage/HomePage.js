@@ -7,7 +7,7 @@ import Contact from '../../components/Contact/Contact';
 import './HomePage.css';
 
 const HomePage = () => (
-  <main id="main" className="page home-page">
+  <main id="main" className="page home-page" tabIndex={-1}>
     <HomeHero />
     <FeaturedWork />
     <Process />

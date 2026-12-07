@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import './Logo.css';
 
-const Logo = ({ onClick }) => (
-  <Link className="logo" to="/" onClick={onClick}>
+const Logo = () => (
+  <Link className="logo" to="/">
     Noah Blake
   </Link>
 );

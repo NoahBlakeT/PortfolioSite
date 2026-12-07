@@ -1,3 +1,26 @@
+html:has(.work-page) {
+  /* Keep the page position steady when switching projects. */
+  overflow-anchor: none;
+}
+
+#root:has(.work-page) {
+  background-attachment: fixed;
+}
+
+#root:has(.work-page) .site-atmosphere {
+  background-size: 100% 160rem;
+  background-repeat: no-repeat;
+}
+
+#root:has(.work-page) .site-atmosphere span:nth-child(2) {
+  top: max(66rem, 115vh);
+}
+
+#root:has(.work-page) .site-atmosphere span:nth-child(3) {
+  top: max(116rem, 205vh);
+  bottom: auto;
+}
+
 .work-page {
   display: block;
 }

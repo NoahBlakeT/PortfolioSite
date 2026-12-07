@@ -32,22 +32,22 @@
   height: 10px;
   margin-top: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 6px rgba(192, 24, 99, 0.12);
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px var(--rose);
 }
 
 .about-cards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 20px;
 }
 
 .mini-card {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
   padding: 22px;
-  box-shadow: 0 10px 24px rgba(15, 17, 26, 0.08);
   min-height: 100%;
 }
 
@@ -56,7 +56,7 @@
 }
 
 .skills-card {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 
 .tag-list {
@@ -67,16 +67,19 @@
 }
 
 .education-list {
+  display: grid;
+  gap: 16px;
   list-style: none;
   padding: 0;
-  margin: 12px 0 0;
+  margin: 0;
   color: var(--muted);
 }
 
 .education-list li {
   display: grid;
-  gap: 4px;
-  margin-bottom: 10px;
+  gap: 2px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--accent-2);
 }
 
 .education-title {
@@ -86,18 +89,62 @@
 
 .education-meta {
   font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.education-status {
+  justify-self: start;
+  margin-top: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.about-languages {
+  align-self: start;
+  min-height: 0;
+}
+
+.language-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.language-list > div {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--rose) 60%, white);
+  border-radius: var(--radius-sm);
+}
+
+.language-list dt {
+  font-weight: 600;
+}
+
+.language-list dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 @media (max-width: 900px) {
   .about-grid {
     grid-template-columns: 1fr;
   }
+}
 
+@media (max-width: 520px) {
   .about-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .skills-card {
-    grid-column: span 1;
+  .language-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

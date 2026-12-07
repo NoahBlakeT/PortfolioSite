@@ -2,45 +2,32 @@ import SectionHead from '../SectionHead/SectionHead';
 import './Process.css';
 
 const Process = () => (
-  <section id="process" className="section process section-white reveal" style={{ '--delay': '0ms' }}>
+  <section id="process" className="section process">
     <div className="container">
       <SectionHead
-        eyebrow="Process"
-        title="Structured, collaborative, and grounded in evidence."
-        lead="I keep teams aligned with lightweight rituals and clear artifacts, then validate decisions quickly with users."
+        title="How I work"
+        lead="I work independently and with teams, from early research through development."
       />
       <div className="process-grid">
-        <div className="process-card">
+        <div className="process-card" data-scroll-reveal="">
           <span className="step">01</span>
           <h3>Discover</h3>
-          <p>
-            Stakeholder interviews, accessibility audits, and competitive
-            scans to understand constraints and opportunities.
-          </p>
+          <p>I find out who the work is for and what would help them.</p>
         </div>
-        <div className="process-card">
+        <div className="process-card" data-scroll-reveal="">
           <span className="step">02</span>
-          <h3>Frame</h3>
-          <p>
-            Problem statements, personas, and journey maps to align on the
-            strongest outcomes.
-          </p>
+          <h3>Define</h3>
+          <p>I decide what to solve first and why.</p>
         </div>
-        <div className="process-card">
+        <div className="process-card" data-scroll-reveal="">
           <span className="step">03</span>
-          <h3>Prototype</h3>
-          <p>
-            Wireframes to hi-fi flows and interactive prototypes that are
-            ready for feedback.
-          </p>
+          <h3>Design</h3>
+          <p>I shape the idea into something people can try.</p>
         </div>
-        <div className="process-card">
+        <div className="process-card" data-scroll-reveal="">
           <span className="step">04</span>
-          <h3>Validate</h3>
-          <p>
-            Usability testing, iteration notes, and handoff to keep
-            delivery smooth.
-          </p>
+          <h3>Develop</h3>
+          <p>I build, test, and improve the solution.</p>
         </div>
       </div>
     </div>

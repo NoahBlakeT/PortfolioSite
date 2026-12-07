@@ -1,46 +1,75 @@
-import { forwardRef } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import Logo from '../Logo/Logo';
 import './Header.css';
 
-const Header = forwardRef(({ menuOpen, onToggleMenu, onCloseMenu }, ref) => (
-  <header className="site-header" ref={ref}>
-    <div className="container header-inner">
-      <Logo onClick={onCloseMenu} />
-      <div className="nav-group">
-        <button
-          className={`nav-toggle ${menuOpen ? 'is-open' : ''}`}
-          type="button"
-          aria-expanded={menuOpen}
-          aria-controls="primary-nav"
-          onClick={onToggleMenu}
-        >
-          <span className="sr-only">Toggle navigation</span>
-          <span className="nav-toggle-label">Menu</span>
-          <span className="nav-toggle-bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-          </span>
-        </button>
-        <div className={`nav-panel ${menuOpen ? 'is-open' : ''}`} id="primary-nav">
-          <nav className="nav" aria-label="Primary">
-            <Link to="/work" onClick={onCloseMenu}>
-              Work
-            </Link>
-            <Link to="/#about" onClick={onCloseMenu}>
+const Header = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const toggleRef = useRef(null);
+  const { pathname, hash } = useLocation();
+  const isHomeSection = (section) => pathname === '/' && hash === section;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const closeOutsideMenu = (event) => {
+      if (!menuRef.current?.contains(event.target)) setMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', closeOutsideMenu);
+    return () => document.removeEventListener('pointerdown', closeOutsideMenu);
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    if (!menuOpen) return;
+
+    setMenuOpen(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  };
+
+  const handleMenuKey = (event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      event.preventDefault();
+      closeMenu();
+    }
+  };
+
+  const handleMenuBlur = (event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+      setMenuOpen(false);
+    }
+  };
+
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Logo />
+        <div className="header-menu" ref={menuRef} onKeyDown={handleMenuKey} onBlur={handleMenuBlur}>
+          <button
+            className="nav-toggle"
+            type="button"
+            ref={toggleRef}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="nav-toggle-icon" aria-hidden="true" />
+          </button>
+          <nav id="primary-navigation" className="nav" data-open={menuOpen} aria-label="Primary">
+            <NavLink to="/work" onClick={closeMenu}>Work</NavLink>
+            <Link to="/#about" onClick={closeMenu} aria-current={isHomeSection('#about') ? 'location' : undefined}>
               About
+            </Link>
+            <Link to="/#contact" onClick={closeMenu} aria-current={isHomeSection('#contact') ? 'location' : undefined}>
+              Contact
             </Link>
           </nav>
         </div>
-        <Link className="btn ghost nav-cta" to="/#contact" onClick={onCloseMenu}>
-          Let&apos;s connect
-        </Link>
       </div>
-    </div>
-  </header>
-));
-
-Header.displayName = 'Header';
+    </header>
+  );
+};
 
 export default Header;

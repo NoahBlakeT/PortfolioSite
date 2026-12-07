@@ -1,8 +1,22 @@
 .section-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 32px;
-  align-items: flex-end;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px 32px;
   margin-bottom: 32px;
+}
+
+.section-head h2,
+.section-head .lead {
+  margin-bottom: 0;
+}
+
+.section-head h2 {
+  max-width: 24ch;
+}
+
+@media (max-width: 780px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

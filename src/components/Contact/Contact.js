@@ -1,20 +1,19 @@
 import './Contact.css';
 
 const Contact = () => (
-  <section id="contact" className="section contact section-rose reveal" style={{ '--delay': '0ms' }}>
+  <section id="contact" className="section contact" tabIndex={-1}>
     <div className="container">
       <div className="contact-card">
         <div>
-          <p className="eyebrow">Contact</p>
-          <h2>Let&apos;s build something accessible.</h2>
-          <p className="lead">Based in Eindhoven, NL. Available for junior UX roles.</p>
+          <h2>Get in touch</h2>
+          <p className="lead">I&apos;m based in Eindhoven and looking for an interaction design graduation internship.</p>
         </div>
         <div className="contact-actions">
-          <a className="btn primary" href="mailto:noah.blake.rhodes@gmail.com">
-            noah.blake.rhodes@gmail.com
+          <a className="btn primary" href="mailto:nb.toumi@student.fontys.nl">
+            Email me
           </a>
           <a className="btn ghost" href="tel:+31632819070">
-            +31 6 32819070
+            Call me
           </a>
         </div>
       </div>
