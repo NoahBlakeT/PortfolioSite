@@ -13,7 +13,7 @@ const FeaturedWork = () => (
           const Card = project.inProgress ? 'article' : Link;
           const linkProps = project.inProgress ? {} : {
             to: caseStudyUrl(project.id),
-            'aria-label': `View case study: ${project.title}`
+            'aria-label': `View ${project.label} case study: ${project.title}`
           };
           return (
             <Card
@@ -35,14 +35,17 @@ const FeaturedWork = () => (
                 )}
               </div>
               <div className="project-body">
-                <h3 className="project-title">
+                <div className="project-heading">
                   {project.logoSrc && (
                     <span className="project-logo" aria-hidden="true">
                       <img src={project.logoSrc} alt="" />
                     </span>
                   )}
-                  <span>{project.title}</span>
-                </h3>
+                  <div className="project-title-line">
+                    <h3 className="project-title">{project.label}</h3>
+                    <p className="project-client-credit">{project.relationship}</p>
+                  </div>
+                </div>
                 <p className="project-description">{project.description}</p>
                 <div className="project-tags">
                   {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}

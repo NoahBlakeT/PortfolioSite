@@ -30,11 +30,19 @@ const WorkMedia = ({ item, onOpen }) => {
   );
 };
 
+export const WorkProjectHeading = ({ project }) => (
+  <div className="work-detail-title">
+    <img className="work-logo" src={project.logoSrc} alt="" width="50" height="50" />
+    <div className="project-title-line">
+      <h2 id={`${project.id}-title`}>{project.label}</h2>
+      <p className="project-client-credit">{project.relationship}</p>
+    </div>
+  </div>
+);
+
 const WorkDetail = ({
   id,
-  eyebrow,
-  title,
-  logoSrc,
+  project,
   introduction,
   metaItems,
   story,
@@ -51,11 +59,7 @@ const WorkDetail = ({
       <div className="section glass-section work-detail-intro">
         <div className="container work-detail-header">
           <div>
-            <p className="eyebrow">{eyebrow}</p>
-            <div className="work-detail-title">
-              {logoSrc && <img className="work-logo" src={logoSrc} alt="" width="50" height="50" />}
-              <h2 id={`${id}-title`}>{title}</h2>
-            </div>
+            <WorkProjectHeading project={project} />
             <p className="lead">{introduction}</p>
           </div>
           <dl className="work-meta">

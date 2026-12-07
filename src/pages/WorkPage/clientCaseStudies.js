@@ -1,9 +1,7 @@
 export const clientCaseStudies = {
   philips: {
     id: 'philips',
-    title: 'Philips',
-    eyebrow: 'UX/UI Internship',
-    introduction: 'MyShop is Philips’ online store for current and former employees. Shoppers were having trouble telling similar products apart, so I led a redesign to help them narrow down their options and choose what fit their needs.',
+    introduction: 'During my UX/UI internship at Philips, I led a redesign for MyShop, the online store for current and former employees. Shoppers struggled to tell similar products apart, so I redesigned the category pages to help them compare their options.',
     metaItems: [
       { label: 'Role', value: 'UX/UI Design Intern' },
       { label: 'Team', value: 'Sole UX designer' },
@@ -26,9 +24,7 @@ export const clientCaseStudies = {
   },
   'studio-krom': {
     id: 'studio-krom',
-    title: 'Studio Krom',
-    eyebrow: 'Client case study',
-    introduction: 'Studio Krom asked us to explore digital accessibility. We focused on helping young people and adults with ADHD manage distractions online and developed Center, a browser extension with focus tools people could reach while working or studying.',
+    introduction: 'Studio Krom asked our team to explore digital accessibility. I helped design and build Center, a browser extension for people with ADHD. Its menu puts focus tools within reach when a distraction interrupts work or study.',
     metaItems: [
       { label: 'Role', value: 'UX research, design and development' },
       { label: 'Team', value: 'Team project' },
@@ -51,9 +47,7 @@ export const clientCaseStudies = {
   },
   hulan: {
     id: 'hulan',
-    title: 'Hulan',
-    eyebrow: 'Client case study',
-    introduction: 'We worked with Hulan to help children with learning disabilities practise everyday maths. In Winkel Wijs, players count money and pay for groceries in a supermarket, where the numbers are part of something they recognise from everyday life.',
+    introduction: 'Our team made Winkel Wijs for Hulan to help children with learning disabilities practise everyday maths. I shaped the look and feel of the supermarket around what would catch a child’s attention and keep them playing. Choosing groceries gives them a reason to count out the coins at checkout.',
     metaItems: [
       { label: 'Role', value: 'Visual and interaction design' },
       { label: 'Team', value: 'Team project' },
@@ -76,9 +70,7 @@ export const clientCaseStudies = {
   },
   heijmans: {
     id: 'heijmans',
-    title: 'Heijmans',
-    eyebrow: 'Client case study',
-    introduction: 'Heijmans wanted to keep its building plans up to date as spaces changed after construction. We designed HeijdAR, a multiplayer hide-and-seek game in augmented reality, to give people who use those buildings a reason to explore them and help document what’s changed.',
+    introduction: 'I helped design and develop HeijdAR for Heijmans, a shared AR game where players hide virtual objects for each other to find. Looking for a good hiding spot gives players a reason to scan different rooms. Those scans could help maintenance teams see where the building has changed since construction.',
     metaItems: [
       { label: 'Role', value: 'Interaction design and development' },
       { label: 'Team', value: 'Team project' },

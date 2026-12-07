@@ -252,6 +252,22 @@ p {
   text-underline-offset: 4px;
 }
 
+.project-title-line {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 0.5rem;
+}
+
+.project-client-credit {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
 .meta-label {
   display: block;
   font-size: 0.75rem;

@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import PrototypeSection from '../../components/FigmaEmbed/FigmaEmbed';
 import ProjectSelector from '../../components/ProjectSelector/ProjectSelector';
 import WorkHero from '../../components/WorkHero/WorkHero';
-import WorkDetail from '../../components/WorkDetail/WorkDetail';
+import WorkDetail, { WorkProjectHeading } from '../../components/WorkDetail/WorkDetail';
 import { caseStudyUrl, spotlightProjects } from '../../spotlightProjects';
 import { clientCaseStudies } from './clientCaseStudies';
 import kromAffinityMapPreview from '../../assets/images/previews/krom-research.webp';
@@ -235,15 +235,15 @@ const WorkPage = ({ onOpenLightbox }) => {
           <section className="section glass-section case-study-pending" data-client={activeProject}>
             <div className="container">
               <p className="eyebrow">Case study in progress</p>
-              <h2>{activeSpotlight.label}</h2>
-              <p className="lead">{activeSpotlight.description}</p>
+              <WorkProjectHeading project={activeSpotlight} />
+              <p className="lead">{activeDetails.introduction}</p>
             </div>
           </section>
         ) : (
           <div key={activeProject}>
             <WorkDetail
               {...activeDetails}
-              logoSrc={activeSpotlight.logoSrc}
+              project={activeSpotlight}
               mediaItems={activeMedia}
               onOpenLightbox={onOpenLightbox}
             />
