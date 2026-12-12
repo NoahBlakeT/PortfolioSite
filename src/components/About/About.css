@@ -9,33 +9,6 @@
   max-width: 560px;
 }
 
-.about-list {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0 0;
-  display: grid;
-  gap: 12px;
-}
-
-.about-list li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 16px 1fr;
-  align-items: start;
-  gap: 12px;
-  padding: 10px 0;
-}
-
-.about-list li::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: var(--accent-2);
-  box-shadow: 0 0 0 4px var(--rose);
-}
-
 .about-cards {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);

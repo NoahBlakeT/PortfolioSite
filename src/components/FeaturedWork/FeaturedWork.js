@@ -33,6 +33,7 @@ const FeaturedWork = () => (
                     <span>{project.focus}</span>
                   </div>
                 )}
+                {project.inProgress && <span className="project-card-status">Work in progress</span>}
               </div>
               <div className="project-body">
                 <div className="project-heading">
@@ -60,7 +61,6 @@ const FeaturedWork = () => (
                   )}
                 </div>
               </div>
-              {project.inProgress && <span className="project-card-status">Work in progress</span>}
             </Card>
           );
         })}

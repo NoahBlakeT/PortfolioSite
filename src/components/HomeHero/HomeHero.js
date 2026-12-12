@@ -7,11 +7,11 @@ const HomeHero = () => (
     <div className="container hero-grid">
       <div className="hero-copy">
         <p className="eyebrow">UX &amp; Interaction Design</p>
-        <h1>Designing digital experiences around <em>what people need.</em></h1>
+        <h1>I design interactions.<br /><em>I build them, too.</em></h1>
         <p className="lead">
-          I study ICT at Fontys and I&apos;m looking for an interaction design
-          graduation internship. I help teams decide what to build and work
-          with them to design, develop, and test it.
+          At Philips, I redesigned how shoppers compare products. For Studio Krom,
+          I helped build a browser extension for people with ADHD. I study ICT at Fontys
+          and I’m looking for an interaction design graduation internship.
         </p>
         <div className="hero-actions">
           <Link className="btn primary" to="/work">View projects</Link>

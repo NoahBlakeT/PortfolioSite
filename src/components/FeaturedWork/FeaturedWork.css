@@ -20,12 +20,11 @@
 }
 
 .project-card--pending {
-  position: relative;
   background: linear-gradient(145deg, rgb(255 255 255 / 35%), rgb(255 246 251 / 18%));
   box-shadow: 0 8px 24px rgb(116 60 92 / 4%);
 }
 
-.project-card--pending .project-cover {
+.project-card--pending .project-cover img {
   opacity: 0.48;
 }
 
@@ -35,7 +34,7 @@
 
 .project-card-status {
   position: absolute;
-  top: 50%;
+  top: 78%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: max-content;
@@ -47,7 +46,7 @@
   box-shadow: var(--shadow);
   color: var(--project-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-size: clamp(1.15rem, 6cqi, 2rem);
   font-weight: 750;
   line-height: 1.15;
   text-align: center;
@@ -77,6 +76,8 @@ a.project-card:hover,
 }
 
 .project-cover {
+  position: relative;
+  container-type: inline-size;
   margin: clamp(7px, 1vw, 12px);
   padding: 0;
   border-radius: calc(var(--radius-lg) - 8px);

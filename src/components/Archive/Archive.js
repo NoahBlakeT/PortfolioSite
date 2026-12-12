@@ -16,12 +16,7 @@ const projects = [
     title: 'Portfolio Website Development',
     focus: 'Portfolio with an interactive 3D web experience',
     role: 'UX design and front-end development'
-  },
-  {
-    title: 'Todo List Application',
-    focus: 'A web app for organising tasks',
-    role: 'Front-end development'
-  },
+  }
 ];
 
 const Archive = () => (

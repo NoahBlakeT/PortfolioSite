@@ -7,16 +7,17 @@ const About = () => (
         <p className="eyebrow">About</p>
         <h2>Interaction design with an ICT background</h2>
         <p className="lead">
-          I study at Fontys University of Applied Sciences in Eindhoven. I design
-          and build interactive experiences, and I can stay hands-on through
-          final development, implementing and refining the interactions I help
-          design.
+          I’m interested in what people pay attention to. For Studio Krom, that
+          meant helping someone return to a task after a distraction. For Hulan,
+          it meant making a supermarket game lively enough to hold a child’s
+          interest while they counted coins.
         </p>
-        <ul className="about-list">
-          <li>Research and design with accessibility in mind.</li>
-          <li>Concept development, prototyping, and implementation.</li>
-          <li>Client collaboration and team planning through delivery.</li>
-        </ul>
+        <p className="lead">
+          I also build what I design. I took the menu for Studio Krom’s browser
+          extension from early interviews through to a working interface in React.
+          For Heijmans, I developed the hide-and-seek interactions in Unity and
+          coordinated the team as Scrum Master.
+        </p>
       </div>
       <div className="about-cards">
         <div className="mini-card skills-card" data-scroll-reveal="">

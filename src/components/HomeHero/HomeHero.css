@@ -156,7 +156,7 @@ a.hero-client-link:hover .hero-client-bubble,
 
   .hero-copy h1 {
     max-width: 19ch;
-    font-size: clamp(2.35rem, 7.5vw, 4.25rem);
+    font-size: clamp(1.85rem, 9.5vw, 3.7rem);
   }
 
   .hero-clients {
