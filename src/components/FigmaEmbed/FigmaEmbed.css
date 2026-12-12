@@ -45,16 +45,3 @@
     min-height: 240px;
   }
 }
-
-.prototype-video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1916 / 1078;
-  border-radius: var(--radius-md);
-  background: var(--ink);
-}
-
-.prototype-video:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}

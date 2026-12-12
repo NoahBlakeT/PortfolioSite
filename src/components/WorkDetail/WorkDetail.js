@@ -1,17 +1,38 @@
 import './WorkDetail.css';
 
-const WorkMedia = ({ item, onOpen }) => {
+const WorkMedia = ({ item, onOpen, loading = 'lazy' }) => {
+  if (item.video) {
+    return (
+      <figure className="work-media">
+        <video
+          src={item.video}
+          poster={item.poster}
+          preload="none"
+          playsInline
+          controls
+          aria-label={item.title}
+          aria-describedby="gameplay-caption"
+        >
+          <a href={item.video}>Open the gameplay video</a>
+        </video>
+        <figcaption className="work-media-caption">
+          <span className="work-media-title">{item.title}</span>
+          <span className="work-media-subtle" id="gameplay-caption">{item.summary}</span>
+        </figcaption>
+      </figure>
+    );
+  }
   if (item.images) {
     return (
       <div className="work-media-pair">
-        {item.images.map((image) => <WorkMedia item={image} onOpen={onOpen} key={image.id} />)}
+        {item.images.map((image) => <WorkMedia item={image} onOpen={onOpen} loading={loading} key={image.id} />)}
       </div>
     );
   }
   return (
     <button
       type="button"
-      className={`work-media${item.wide ? ' wide' : ''}${item.cover ? ' cover' : ''}`}
+      className="work-media"
       onClick={(event) => onOpen(item, event.currentTarget)}
       data-scroll-reveal=""
       aria-haspopup="dialog"
@@ -19,7 +40,7 @@ const WorkMedia = ({ item, onOpen }) => {
       aria-describedby={item.summary ? `${item.id}-caption` : undefined}
     >
       <span className="work-media-image" aria-hidden="true">
-        <img src={item.previewSrc || item.src} alt="" loading="lazy" decoding="async" />
+        <img src={item.previewSrc || item.src} alt="" loading={loading} decoding="async" />
         <span className="work-media-action" />
       </span>
       <span className="work-media-caption">
@@ -47,7 +68,8 @@ const WorkDetail = ({
   metaItems,
   story,
   outcome,
-  mediaItems = [],
+  feature,
+  award,
   onOpenLightbox
 }) => {
   return (
@@ -58,9 +80,13 @@ const WorkDetail = ({
     >
       <div className="section glass-section work-detail-intro">
         <div className="container work-detail-header">
-          <div>
+          <div className="work-introduction">
             <WorkProjectHeading project={project} />
             <p className="lead">{introduction}</p>
+            {award && <p className="work-award">{award}</p>}
+          </div>
+          <div className="work-feature">
+            <WorkMedia item={feature} onOpen={onOpenLightbox} loading="eager" />
           </div>
           <dl className="work-meta">
             {metaItems.map((item) => (
@@ -74,30 +100,26 @@ const WorkDetail = ({
       </div>
 
       <div className="container section work-detail-body">
-        <div className="work-story">
-          <div className="work-story-sections">
-            {story.map(({ heading, body }) => (
-              <div key={heading}>
-                <h3>{heading}</h3>
-                <p>{body}</p>
+        {story.map(({ heading, body, media }) => (
+          <div className="work-story" key={heading}>
+            <div>
+              <h3>{heading}</h3>
+              <p>{body}</p>
+            </div>
+            {media && (
+              <div className="work-media-grid">
+                {media.map((item) => <WorkMedia item={item} onOpen={onOpenLightbox} key={item.id} />)}
               </div>
-            ))}
+            )}
           </div>
-          <div className="work-outcome">
+        ))}
+        <div className="work-outcome">
+          <div>
             <p className="eyebrow">Outcome</p>
             <h3>{outcome.heading}</h3>
-            <p>{outcome.body}</p>
           </div>
+          <p>{outcome.body}</p>
         </div>
-
-        {mediaItems.length > 0 && (
-          <div className="work-gallery">
-            <h3>Project images</h3>
-            <div className="work-media-grid">
-              {mediaItems.map((item) => <WorkMedia item={item} onOpen={onOpenLightbox} key={item.id} />)}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
